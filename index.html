@@ -1,0 +1,155 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pink Pastel Hex Color Picker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header>
+    <div class="title">
+      <div>
+        <h1>Hex Color Picker by Jada Rodgers</h1>
+        <p class="subtitle">
+          Pick any color from the hue + saturation/brightness scale, get its hex value, and copy it instantly.
+        </p>
+      </div>
+      <div class="chipbar">
+        <div class="chip">Live preview</div>
+        <div class="chip">Copy-to-clipboard</div>
+        <div class="chip">Edit hex → updates picker</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid">
+      <!-- Left: Picker -->
+      <section class="card">
+        <div class="cardHeader">
+          <h2>Color Scale</h2>
+          <div class="hint">Drag inside the square • Drag the hue bar</div>
+        </div>
+
+```
+    <div class="panel pickerWrap">
+      <div class="scaleWrap">
+        <div class="scaleGrid">
+          <div class="scaleHeaderRow">
+            <div class="sectionTitle" style="margin:0;">Pick your color</div>
+            <div class="hint">
+              HSV → <span class="mono" id="hsvText">H 330° • S 78% • V 98%</span>
+            </div>
+          </div>
+
+          <div class="hueBar" id="hueBar" aria-label="Hue slider (drag)">
+            <div class="hueKnob" id="hueKnob"></div>
+          </div>
+
+          <div class="svArea" id="svArea" role="application" aria-label="Saturation and brightness picker (drag)">
+            <div class="svPointer" id="svPointer"></div>
+          </div>
+
+          <div class="sliders">
+            <div class="controlRow">
+              <div class="labelRow">
+                <label for="hueRange">Hue</label>
+                <span class="valueTag" id="hVal">330°</span>
+              </div>
+              <input id="hueRange" type="range" min="0" max="360" step="1" value="330" />
+            </div>
+
+            <div class="controlRow">
+              <div class="labelRow">
+                <label for="satRange">Saturation</label>
+                <span class="valueTag" id="sVal">78%</span>
+              </div>
+              <input id="satRange" type="range" min="0" max="100" step="1" value="78" />
+            </div>
+
+            <div class="controlRow">
+              <div class="labelRow">
+                <label for="valRange">Brightness</label>
+                <span class="valueTag" id="vVal">98%</span>
+              </div>
+              <input id="valRange" type="range" min="0" max="100" step="1" value="98" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="previewRow">
+        <div class="swatch" aria-label="Color preview">
+          <div class="swatchTop" id="swatchTop"></div>
+          <div class="swatchBottom">
+            <div class="hexBig">
+              <span>HEX</span>
+              <span class="mono" id="hexText">#FF4FB5</span>
+              <button class="copyBtn" id="copyBtn" title="Copy hex">Copy</button>
+            </div>
+            <div class="subInfo" id="contrastHint">Tip: copy it and paste into CSS/HTML.</div>
+          </div>
+        </div>
+
+        <div class="card" style="background: transparent; border: none; box-shadow: none;">
+          <div class="sectionTitle" style="margin:0 0 10px 0;">Quick Palette (based on your pick)</div>
+          <div class="miniGrid" id="paletteGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right -->
+  <aside class="card rightCol">
+    <div class="cardHeader">
+      <h2>HEX & Details</h2>
+      <div class="hint">Paste a hex code to update the picker</div>
+    </div>
+    <div class="panel">
+      <div class="sectionTitle">Enter Hex</div>
+      <div class="hexInput">
+        <input id="hexInput" inputmode="text" autocomplete="off" spellcheck="false" value="#FF4FB5" />
+        <button class="btn" id="applyHexBtn" type="button">Apply</button>
+      </div>
+
+      <div class="miniGrid" style="margin-top:14px;">
+        <div class="miniCard">
+          <div class="k">RGB</div>
+          <div class="mono" id="rgbText">255, 79, 181</div>
+        </div>
+        <div class="miniCard">
+          <div class="k">HSL</div>
+          <div class="mono" id="hslText">330°, 100%, 66%</div>
+        </div>
+      </div>
+
+      <div class="miniGrid">
+        <div class="miniCard">
+          <div class="k">Text suggestion</div>
+          <div class="mono" id="textColorText">#FFFFFF</div>
+        </div>
+        <div class="miniCard">
+          <div class="k">Background suggestion</div>
+          <div class="mono" id="bgColorText">#FF4FB5</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; color:var(--muted); font-size:12px; line-height:1.55;">
+        <strong>Works with:</strong> 3-digit hex (e.g. <span class="mono">#f0a</span>) or 6-digit hex (e.g. <span class="mono">#ff00aa</span>).
+      </div>
+    </div>
+  </aside>
+</div>
+```
+
+  </main>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
